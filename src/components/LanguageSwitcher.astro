@@ -1,0 +1,22 @@
+---
+import { LANGS, normalizeLang } from '../data/i18n.js';
+
+const { lang, pathname } = Astro.props;
+const current = normalizeLang(lang);
+
+function withLang(path, targetLang) {
+  // Replace leading /ru|/en|/fr with the target language.
+  const re = new RegExp(`^/(${LANGS.join('|')})(/|$)`);
+  if (re.test(path)) return path.replace(re, `/${targetLang}$2`);
+  return `/${targetLang}/`;
+}
+---
+
+<nav class="lang" aria-label="Language switcher">
+  {LANGS.map((l) => (
+    <a href={withLang(pathname, l)} aria-current={l === current ? 'true' : 'false'}>
+      {l.toUpperCase()}
+    </a>
+  ))}
+</nav>
+

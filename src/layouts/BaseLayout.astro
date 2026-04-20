@@ -1,0 +1,62 @@
+---
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { t, normalizeLang } from '../data/i18n.js';
+import '../styles/global.css';
+
+const { lang, title } = Astro.props;
+const l = normalizeLang(lang);
+const pathname = Astro.url.pathname;
+
+function isCurrent(href) {
+  return pathname === href || pathname === `${href}/`;
+}
+---
+
+<!doctype html>
+<html lang={l}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title ? `${title} — ${t(l, 'siteTitle')}` : t(l, 'siteTitle')}</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div style="display:flex; align-items:center; gap: 14px; flex-wrap: wrap;">
+          <div class="brand" aria-label={t(l, 'siteTitle')}>
+            <span class="brand__mark" aria-hidden="true"></span>
+            <span>{t(l, 'siteTitle')}</span>
+          </div>
+          <nav class="nav" aria-label="Primary">
+            <a href={`/${l}/`} aria-current={isCurrent(`/${l}/`) ? 'page' : undefined}>
+              {t(l, 'navHome')}
+            </a>
+            <a
+              href={`/${l}/about/`}
+              aria-current={isCurrent(`/${l}/about/`) ? 'page' : undefined}
+            >
+              {t(l, 'navAbout')}
+            </a>
+          </nav>
+        </div>
+        <LanguageSwitcher lang={l} pathname={pathname} />
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 22px; padding-bottom: 10px;">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div>
+          <strong>{t(l, 'siteTitle')}</strong> — static Astro site for publishing GIS layers.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+

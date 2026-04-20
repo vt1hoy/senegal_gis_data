@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { datasets, getDataset } from '../../../data/datasets.js';
+import { normalizeLang, t } from '../../../data/i18n.js';
+
+export async function getStaticPaths() {
+  const langs = ['en', 'fr', 'ru'];
+  return langs.flatMap((lang) =>
+    datasets.map((d) => ({
+      params: { lang, slug: d.slug },
+    })),
+  );
+}
+
+const { lang, slug } = Astro.params;
+const l = normalizeLang(lang);
+const dataset = getDataset(slug);
+
+if (!dataset) {
+  // Should not happen with getStaticPaths, but keeps dev errors readable.
+  throw new Error(`Dataset not found: ${slug}`);
+}
+
+const tr = dataset.translations[l] ?? dataset.translations.en;
+---
+
+<BaseLayout lang={l} title={tr.title}>
+  <div class="stack">
+    <p><a href={`/${l}/datasets/`}>← {t(l, 'backToDatasets')}</a></p>
+
+    <div class="section" style="padding-top: 0;">
+      <h1 class="title" style="font-size: 34px;">{tr.title}</h1>
+      <p class="subtitle" style="margin-top: 10px;">{tr.description}</p>
+    </div>
+
+    <div class="card">
+      <img class="card__thumb" src={dataset.preview} alt="" />
+      <div class="card__body">
+        <div class="stack">
+          <div>
+            <div class="pills">
+              <span class="pill">{t(l, 'category')}: {dataset.category}</span>
+              <span class="pill">{t(l, 'updated')}: {dataset.updatedAt}</span>
+              {dataset.stats?.format ? <span class="pill">{dataset.stats.format}</span> : null}
+            </div>
+          </div>
+
+          <div>
+            <strong>{t(l, 'processing')}</strong>
+            <div class="muted">{tr.processing}</div>
+          </div>
+
+          <div>
+            <strong>{t(l, 'source')}</strong>
+            <div class="muted">{tr.source}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin: 10px 0 0;">{t(l, 'metadata')}</h2>
+    <div class="meta">
+      <dl>
+        <dt>Slug</dt>
+        <dd><code>{dataset.slug}</code></dd>
+        <dt>{t(l, 'category')}</dt>
+        <dd>{dataset.category}</dd>
+        <dt>Format</dt>
+        <dd>{dataset.stats?.format ?? '—'}</dd>
+        <dt>CRS</dt>
+        <dd>{dataset.stats?.crs ?? '—'}</dd>
+        <dt>Resolution</dt>
+        <dd>{dataset.stats?.resolution ?? '—'}</dd>
+      </dl>
+    </div>
+
+    <h2 style="margin: 10px 0 0;">{t(l, 'downloads')}</h2>
+    <div class="meta">
+      <ul style="margin: 0; padding-left: 18px;">
+        {dataset.files.map((f) => (
+          <li>
+            <a class="btn" href={f.url} download={f.url.startsWith('/') ? true : undefined} style="padding: 8px 12px; box-shadow: none;">
+              {f.label}
+            </a>
+            {f.size ? <span class="muted"> — {f.size}</span> : null}
+          </li>
+        ))}
+      </ul>
+      <p class="muted" style="margin: 10px 0 0;">
+        {l === 'en' && 'Tip: local links can be replaced with external storage URLs later (S3/R2/GitHub Releases).'}
+        {l === 'fr' && 'Astuce : vous pourrez remplacer plus tard les liens locaux par des URLs externes (S3/R2/GitHub Releases).'}
+        {l === 'ru' && 'Подсказка: локальные ссылки позже можно заменить на внешнее хранилище (S3/R2/GitHub Releases).'}
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+

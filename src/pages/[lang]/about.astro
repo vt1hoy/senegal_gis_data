@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { normalizeLang } from '../../data/i18n.js';
+
+export async function getStaticPaths() {
+  return ['en', 'fr', 'ru'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const l = normalizeLang(lang);
+const title = l === 'en' ? 'About' : l === 'fr' ? 'À propos' : 'О проекте';
+---
+
+<BaseLayout lang={l} title={title}>
+  <div class="stack">
+    <div class="section" style="padding-top: 0;">
+      <h1 class="title" style="font-size: 34px;">{title}</h1>
+      <p class="subtitle" style="margin-top: 10px;">
+      {l === 'en' && 'This site publishes GIS datasets about Senegal: previews, metadata, and download links.'}
+      {l === 'fr' && 'Ce site publie des jeux de données SIG sur le Sénégal : aperçus, métadonnées et liens de téléchargement.'}
+      {l === 'ru' && 'На этом сайте публикуются GIS-наборы по Сенегалу: превью, метаданные и ссылки на скачивание.'}
+      </p>
+    </div>
+
+    <div class="meta">
+      <dl>
+        <dt>{l === 'en' ? 'Languages' : l === 'fr' ? 'Langues' : 'Языки'}</dt>
+        <dd>EN / FR / RU</dd>
+        <dt>{l === 'en' ? 'Content model' : l === 'fr' ? 'Modèle de contenu' : 'Модель данных'}</dt>
+        <dd><code>src/data/datasets.js</code></dd>
+        <dt>{l === 'en' ? 'Downloads' : l === 'fr' ? 'Téléchargements' : 'Скачивание'}</dt>
+        <dd>
+          {l === 'en' && 'Small files can live in /public/downloads. Large files can be external URLs later.'}
+          {l === 'fr' && 'Les petits fichiers peuvent être dans /public/downloads. Les gros fichiers peuvent devenir des URLs externes.'}
+          {l === 'ru' && 'Небольшие файлы можно хранить в /public/downloads. Большие файлы позже можно вынести во внешние ссылки.'}
+        </dd>
+      </dl>
+    </div>
+  </div>
+</BaseLayout>
+

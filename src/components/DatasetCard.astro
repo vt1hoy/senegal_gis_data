@@ -1,0 +1,26 @@
+---
+import { normalizeLang, categoryLabel, formatGroupLabel } from '../data/i18n.js';
+
+const { dataset, lang } = Astro.props;
+const l = normalizeLang(lang);
+const tr = dataset.translations[l] ?? dataset.translations.en;
+const format = dataset.stats?.format ?? null;
+const category = dataset.category ?? 'other';
+const formatGroup = dataset.formatGroup ?? 'other';
+---
+
+<article class="card dataset-card" data-category={category} data-format={formatGroup}>
+  <a href={`/${l}/datasets/${dataset.slug}/`} style="text-decoration: none; color: inherit;">
+    <img class="card__thumb" src={dataset.preview} alt="" loading="lazy" />
+    <div class="card__body">
+      <h3 class="card__title">{tr.title}</h3>
+      <p class="card__desc">{tr.description}</p>
+      <div class="pills" style="margin-top: 10px;">
+        <span class="pill">{categoryLabel(l, category)}</span>
+        <span class="pill">{dataset.updatedAt}</span>
+        <span class="pill">{formatGroupLabel(l, formatGroup)}</span>
+      </div>
+    </div>
+  </a>
+</article>
+

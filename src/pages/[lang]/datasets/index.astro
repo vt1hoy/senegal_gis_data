@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import DatasetCard from '../../../components/DatasetCard.astro';
+import { datasets } from '../../../data/datasets.js';
+import { normalizeLang, t, categoryLabel, formatGroupLabel } from '../../../data/i18n.js';
+
+export async function getStaticPaths() {
+  return ['en', 'fr', 'ru'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const l = normalizeLang(lang);
+
+const categories = ['urban', 'water', 'vegetation', 'social', 'terrain', 'biogeography', 'other'];
+const formatGroups = ['geotiff', 'geopackage', 'geojson', 'shapefile', 'csv', 'other'];
+---
+
+<BaseLayout lang={l} title={t(l, 'datasetsTitle')}>
+  <div class="stack">
+    <div class="section">
+      <h1 class="title" style="font-size: 32px;">{t(l, 'datasetsTitle')}</h1>
+      <p class="subtitle" style="margin-top: 8px;">{t(l, 'datasetsIntro')}</p>
+    </div>
+
+    <section class="filters" aria-label="Dataset filters">
+      <div class="filters__row">
+        <div class="filters__group">
+          <div class="filters__label">{t(l, 'filterCategory')}</div>
+          <div class="filters__pills" role="group" aria-label={t(l, 'filterCategory')}>
+            <button class="filter-btn is-active" type="button" data-filter-category="all">{t(l, 'all')}</button>
+            {categories.map((c) => (
+              <button class="filter-btn" type="button" data-filter-category={c}>
+                {categoryLabel(l, c)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="filters__group">
+          <label class="filters__label" for="formatFilter">{t(l, 'filterFormat')}</label>
+          <select id="formatFilter" class="filter-select">
+            <option value="all">{t(l, 'all')}</option>
+            {formatGroups.map((f) => (
+              <option value={f}>{formatGroupLabel(l, f)}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid" id="datasetsGrid">
+      {datasets.map((d) => <DatasetCard dataset={d} lang={l} />)}
+    </div>
+  </div>
+
+  <script is:inline>
+    // Simple client-side filtering (no deps).
+    (() => {
+      const grid = document.getElementById('datasetsGrid');
+      if (!grid) return;
+
+      const cards = Array.from(grid.querySelectorAll('.dataset-card'));
+      const categoryButtons = Array.from(document.querySelectorAll('[data-filter-category]'));
+      const formatSelect = document.getElementById('formatFilter');
+
+      let selectedCategory = 'all';
+      let selectedFormat = 'all';
+
+      function apply() {
+        for (const el of cards) {
+          const c = el.getAttribute('data-category') || 'other';
+          const f = el.getAttribute('data-format') || 'other';
+          const okCategory = selectedCategory === 'all' || c === selectedCategory;
+          const okFormat = selectedFormat === 'all' || f === selectedFormat;
+          el.classList.toggle('is-hidden', !(okCategory && okFormat));
+        }
+      }
+
+      categoryButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCategory = btn.getAttribute('data-filter-category') || 'all';
+          categoryButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+          apply();
+        });
+      });
+
+      if (formatSelect) {
+        formatSelect.addEventListener('change', () => {
+          selectedFormat = formatSelect.value || 'all';
+          apply();
+        });
+      }
+
+      apply();
+    })();
+  </script>
+</BaseLayout>
+

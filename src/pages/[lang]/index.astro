@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DatasetCard from '../../components/DatasetCard.astro';
+import { datasets } from '../../data/datasets.js';
+import { normalizeLang, t } from '../../data/i18n.js';
+
+export async function getStaticPaths() {
+  return ['en', 'fr', 'ru'].map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params;
+const l = normalizeLang(lang);
+const title = t(l, 'navHome');
+const key = datasets.slice(0, 6);
+---
+
+<BaseLayout lang={l} title={title}>
+  <section class="hero">
+    <div class="hero__panel">
+      <div class="hero__text">
+        <h1 class="title">{t(l, 'heroTitle')}</h1>
+        <p class="subtitle">{t(l, 'heroIntro')}</p>
+
+        <div class="btns">
+          <a class="btn btn--primary" href={`/${l}/datasets/`}>{t(l, 'ctaBrowse')}</a>
+          <a class="btn" href={`/${l}/about/`}>{t(l, 'ctaAbout')}</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero__right" aria-label="Dakar preview card">
+      <img class="card__thumb" src="/previews/placeholder.svg" alt="" />
+      <div class="card__body">
+        <strong>Dakar / Senegal</strong>
+        <div class="muted small" style="margin-top: 6px;">
+          {l === 'en' &&
+            'Preview of the Dakar region. Maps and GIS layers for urban, infrastructure, and regional analysis.'}
+          {l === 'fr' &&
+            'Aperçu de la région de Dakar. Cartes et couches SIG pour l’analyse urbaine, des infrastructures et régionale.'}
+          {l === 'ru' &&
+            'Превью региона Дакар. Карты и GIS-слои для анализа городской среды, инфраструктуры и региона.'}
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <h2>{t(l, 'keyLayers')}</h2>
+      <a class="btn" href={`/${l}/datasets/`} style="padding: 8px 12px; box-shadow: none;">
+        {t(l, 'viewAll')}
+      </a>
+    </div>
+    <div class="grid" style="margin-top: 12px;">
+      {key.map((d) => <DatasetCard dataset={d} lang={l} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="band">
+      <div class="band__item">
+        <strong>{t(l, 'featureOpen')}</strong>
+        <div class="muted small">{t(l, 'featureOpenText')}</div>
+      </div>
+      <div class="band__item">
+        <strong>{t(l, 'featureProcessed')}</strong>
+        <div class="muted small">{t(l, 'featureProcessedText')}</div>
+      </div>
+      <div class="band__item">
+        <strong>{t(l, 'featureDownloadable')}</strong>
+        <div class="muted small">{t(l, 'featureDownloadableText')}</div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
