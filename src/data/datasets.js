@@ -9,111 +9,218 @@ export const datasets = [
   {
     slug: 'admin-boundaries-2024',
     category: 'other',
-    formatGroup: 'shapefile',
-    preview: '/previews/placeholder.svg',
-    updatedAt: '2026-04-17',
-    stats: { format: 'GeoTIFF / ZIP', crs: 'EPSG:4326', resolution: '—' },
-    files: [
-      { label: 'admin-boundaries-2024.zip', url: '/downloads/admin-boundaries-2024.zip', size: '1 KB (placeholder)' },
-      { label: 'admin-boundaries-2024.tif (external placeholder)', url: 'https://example.com/replace-this-with-s3-r2-github-releases.tif', size: 'large (external)' },
-    ],
-    translations: {
-      en: { title: 'Senegal administrative boundaries (example)', description: 'Example dataset entry. Replace with your real boundary layer and preview.', processing: 'Manual processing notes go here (reprojection, cleaning, simplification, etc.).', source: 'Add a source link or citation here.' },
-      fr: { title: 'Limites administratives du Sénégal (exemple)', description: "Exemple d'entrée. Remplacez-la par votre couche réelle et un aperçu.", processing: 'Notes de traitement (reprojection, nettoyage, simplification, etc.).', source: 'Ajoutez une source ou une citation ici.' },
-      ru: { title: 'Административные границы Сенегала (пример)', description: 'Пример записи. Замените на ваш реальный слой и превью.', processing: 'Заметки по обработке (перепроекция, чистка, упрощение и т. п.).', source: 'Укажите источник или ссылку на данные.' },
-    },
-  },
-  {
-    slug: 'landcover-2023',
-    category: 'vegetation',
-    formatGroup: 'geotiff',
-    preview: '/previews/placeholder.svg',
-    updatedAt: '2025-12-03',
-    stats: { format: 'GeoTIFF', crs: 'EPSG:3857', resolution: '10 m (demo)' },
-    files: [
-      { label: 'landcover-2023.tif', url: '/downloads/landcover-2023.tif', size: '1 KB (placeholder)' },
-    ],
-    translations: {
-      en: { title: 'Land cover raster (example)', description: 'Example raster entry. Use this structure for large GeoTIFF downloads too.', processing: 'Describe processing steps and classification scheme here.', source: 'List the original data source here.' },
-      fr: { title: 'Raster d’occupation du sol (exemple)', description: 'Exemple de raster. Utilisez cette structure aussi pour de gros GeoTIFF.', processing: 'Décrivez ici les étapes de traitement et la classification.', source: 'Indiquez la source originale ici.' },
-      ru: { title: 'Растр земного покрова (пример)', description: 'Пример растра. Эта структура подходит и для больших GeoTIFF.', processing: 'Опишите шаги обработки и схему классификации.', source: 'Укажите исходный источник данных.' },
-    },
-  },
-  {
-    slug: 'roads-primary-secondary-2026',
-    category: 'urban',
-    formatGroup: 'geopackage',
-    preview: '/previews/placeholder.svg',
-    updatedAt: '2026-03-11',
-    stats: { format: 'GeoPackage', crs: 'EPSG:4326', resolution: '—' },
-    files: [{ label: 'roads-primary-secondary-2026.gpkg.zip (demo)', url: '/downloads/admin-boundaries-2024.zip', size: 'demo link' }],
-    translations: {
-      en: { title: 'Road network (primary & secondary) — cleaned and simplified for web mapping', description: 'Vector roads layer with basic cleaning and attribute normalization for Senegal.', processing: 'Merged sources, removed duplicates, fixed geometry issues, normalized road classes.', source: 'Demo source: replace with your actual source.' },
-      fr: { title: 'Réseau routier (primaire & secondaire) — nettoyé et simplifié', description: 'Couche vectorielle des routes avec nettoyage et normalisation des attributs.', processing: 'Fusion des sources, suppression des doublons, correction des géométries, classes normalisées.', source: 'Source démo : remplacez par votre source réelle.' },
-      ru: { title: 'Дорожная сеть (главные и второстепенные) — чистка и упрощение', description: 'Векторный слой дорог с базовой чисткой и нормализацией атрибутов по Сенегалу.', processing: 'Объединение источников, удаление дублей, исправление геометрии, нормализация классов.', source: 'Демо-источник: замените на реальный.' },
-    },
-  },
-  {
-    slug: 'hydrography-rivers-streams-2024',
-    category: 'water',
     formatGroup: 'geojson',
-    preview: '/previews/placeholder.svg',
-    updatedAt: '2024-09-22',
-    stats: { format: 'GeoJSON / ZIP', crs: 'EPSG:4326', resolution: '—' },
-    files: [{ label: 'hydrography-rivers-streams-2024.geojson.zip (demo)', url: '/downloads/admin-boundaries-2024.zip', size: 'demo link' }],
+    preview: '/previews/administrative_boundaries.png',
+    updatedAt: '2026-04-17',
+    stats: { format: 'GeoJSON', crs: 'EPSG:4326', resolution: '—' },
+    files: [
+      {
+        label: 'Administrative Boundaries.zip',
+        url: '/downloads/Administrative_Boundaries.zip',
+        size: '~13 MB',
+      },
+    ],
     translations: {
-      en: { title: 'Hydrography: rivers & streams', description: 'Rivers and streams with basic cleaning and consistent attributes.', processing: 'Fixed invalid lines, simplified geometry, normalized names where available.', source: 'Demo source: replace with your actual source.' },
-      fr: { title: 'Hydrographie : rivières et cours d’eau', description: 'Rivières et cours d’eau avec nettoyage et attributs cohérents.', processing: 'Correction des lignes invalides, simplification, normalisation des noms si disponibles.', source: 'Source démo : remplacez par votre source réelle.' },
-      ru: { title: 'Гидрография: реки и ручьи', description: 'Реки и ручьи с базовой чисткой и едиными атрибутами.', processing: 'Исправление линий, упрощение геометрии, нормализация названий при наличии.', source: 'Демо-источник: замените на реальный.' },
+      en: {
+        title: 'Senegal Administrative Boundaries — COD-AB',
+        description:
+          'Open administrative boundary dataset for Senegal, including ADM0–ADM3, administrative capitals, boundary lines and points.',
+        processing:
+          'Files are stored as separate GeoJSON layers for direct download and fast use in QGIS, web maps and GIS workflows.',
+        source: 'HDX / OCHA COD-AB.',
+      },
+      fr: {
+        title: 'Limites administratives du Sénégal — COD-AB',
+        description:
+          'Jeu de données ouvert des limites administratives du Sénégal, incluant ADM0–ADM3, les capitales administratives, les lignes et les points.',
+        processing:
+          'Les fichiers sont stockés sous forme de couches GeoJSON séparées pour le téléchargement direct et une utilisation rapide dans QGIS, les cartes web et les workflows SIG.',
+        source: 'HDX / OCHA COD-AB.',
+      },
+      ru: {
+        title: 'Административные границы Сенегала — COD-AB',
+        description:
+          'Открытый набор административных границ Сенегала, включающий ADM0–ADM3, административные центры, линии границ и точки.',
+        processing:
+          'Файлы хранятся отдельными GeoJSON-слоями для прямого скачивания и быстрого использования в QGIS, веб-картах и GIS-workflow.',
+        source: 'HDX / OCHA COD-AB.',
+      },
     },
   },
   {
-    slug: 'settlements-major-places-2020',
+    slug: 'roads-buildings-railways-osm',
     category: 'urban',
-    formatGroup: 'geopackage',
-    preview: '/previews/placeholder.svg',
-    updatedAt: '2020-06-18',
-    stats: { format: 'GeoPackage', crs: 'EPSG:4326', resolution: '—' },
-    files: [{ label: 'settlements-major-places-2020.gpkg.zip (demo)', url: '/downloads/admin-boundaries-2024.zip', size: 'demo link' }],
+    formatGroup: 'geojson',
+    preview: '/previews/roads_buildings_railways.png',
+    updatedAt: '2026-05-23',
+    stats: { format: 'ZIP / GeoJSON', crs: 'EPSG:4326', resolution: '—' },
+    files: [
+      {
+        label: 'roads_buildings_railways_osm.zip',
+        url: 'https://github.com/vt1hoy/senegal_data/releases/download/data-v1/roads_buildings_railways_osm.zip',
+        size: '~108 MB',
+      },
+    ],
     translations: {
-      en: { title: 'Major settlements (cities and towns)', description: 'Point layer of major places with standardized names.', processing: 'Deduplicated, standardized name fields, basic QA for coordinates.', source: 'Demo source: replace with your actual source.' },
-      fr: { title: 'Principales localités (villes et villages)', description: 'Couche de points des principales localités avec noms standardisés.', processing: 'Déduplication, standardisation des champs, contrôle qualité basique.', source: 'Source démo : remplacez par votre source réelle.' },
-      ru: { title: 'Основные населённые пункты (города и посёлки)', description: 'Точечный слой населённых пунктов со стандартизированными названиями.', processing: 'Удаление дублей, стандартизация полей, базовая проверка координат.', source: 'Демо-источник: замените на реальный.' },
+      en: {
+        title: 'Senegal OSM Roads, Buildings and Railways',
+        description:
+          'OpenStreetMap-based vector dataset for Senegal, including roads, building footprints and railway lines.',
+        processing:
+          'Files are stored as separate GeoJSON layers inside one ZIP archive for direct download and fast use in QGIS, web maps and GIS workflows.',
+        source: 'OpenStreetMap.',
+      },
+      fr: {
+        title: 'Routes, bâtiments et voies ferrées OSM du Sénégal',
+        description:
+          'Jeu de données vectoriel basé sur OpenStreetMap pour le Sénégal, incluant les routes, les bâtiments et les voies ferrées.',
+        processing:
+          'Les fichiers sont stockés sous forme de couches GeoJSON séparées dans une seule archive ZIP pour le téléchargement direct et une utilisation rapide dans QGIS, les cartes web et les workflows SIG.',
+        source: 'OpenStreetMap.',
+      },
+      ru: {
+        title: 'Дороги, здания и железные дороги Сенегала — OSM',
+        description:
+          'Векторный набор данных OpenStreetMap по Сенегалу, включающий дороги, контуры зданий и железнодорожные линии.',
+        processing:
+          'Файлы хранятся отдельными GeoJSON-слоями внутри одного ZIP-архива для прямого скачивания и быстрого использования в QGIS, веб-картах и GIS-workflow.',
+        source: 'OpenStreetMap.',
+      },
     },
   },
   {
-    slug: 'population-density-1km-2022',
+    slug: 'senegal-population-worldpop-2026-100m',
     category: 'social',
     formatGroup: 'geotiff',
-    preview: '/previews/placeholder.svg',
-    updatedAt: '2023-01-05',
-    stats: { format: 'GeoTIFF', crs: 'EPSG:4326', resolution: '1 km (demo)' },
-    files: [{ label: 'population-density-1km-2022.tif (external demo)', url: 'https://example.com/pop-density-2022.tif', size: '~1.2 GB (demo)' }],
+    preview: '/previews/population.png',
+    updatedAt: '2026-05-23',
+    stats: { format: 'GeoTIFF', crs: 'EPSG:4326', resolution: '100 m' },
+    files: [
+      {
+        label: 'Senegal Population 2026 — 100m GeoTIFF',
+        url: '/downloads/Senegal_Population_WorldPop_2026_100m.tif',
+        size: '~17 MB',
+      },
+    ],
     translations: {
-      en: { title: 'Population density (1 km grid) — example with a longer title to stress wrapping', description: 'Raster grid showing population density, suitable for regional analysis.', processing: 'Reprojected, clipped to Senegal, standardized NoData, added overview pyramids (example).', source: 'Demo source: replace with your actual source.' },
-      fr: { title: 'Densité de population (grille 1 km) — titre plus long (test)', description: 'Grille raster de densité de population pour analyse régionale.', processing: 'Reprojection, découpe Sénégal, NoData standard, pyramides (exemple).', source: 'Source démo : remplacez par votre source réelle.' },
-      ru: { title: 'Плотность населения (сетка 1 км) — длинный заголовок для теста', description: 'Растровая сетка плотности населения для регионального анализа.', processing: 'Перепроекция, обрезка по Сенегалу, NoData, пирамиды (пример).', source: 'Демо-источник: замените на реальный.' },
+      en: {
+        title: 'Senegal Population — WorldPop 2026',
+        description:
+          'Gridded population dataset for Senegal, showing estimated total population per raster cell for 2026 at 100 m resolution.',
+        processing:
+          'The file is provided as a single GeoTIFF layer for direct download and fast use in QGIS, raster analysis and GIS workflows.',
+        source: 'WorldPop.',
+      },
+      fr: {
+        title: 'Population du Sénégal — WorldPop 2026',
+        description:
+          'Jeu de données raster de population pour le Sénégal, indiquant la population totale estimée par cellule pour 2026 à une résolution de 100 m.',
+        processing:
+          'Le fichier est fourni sous forme d’une seule couche GeoTIFF pour le téléchargement direct et une utilisation rapide dans QGIS, l’analyse raster et les workflows SIG.',
+        source: 'WorldPop.',
+      },
+      ru: {
+        title: 'Население Сенегала — WorldPop 2026',
+        description:
+          'Растровый набор данных по населению Сенегала, показывающий оценочную общую численность населения в каждой ячейке за 2026 год с разрешением 100 м.',
+        processing:
+          'Файл представлен одним GeoTIFF-слоем для прямого скачивания и быстрого использования в QGIS, растровом анализе и GIS-workflow.',
+        source: 'WorldPop.',
+      },
     },
   },
   {
-    slug: 'elevation-srtm-30m-mosaic-2019',
+    slug: 'senegal-dem-copernicus-30m-90m',
     category: 'terrain',
     formatGroup: 'geotiff',
-    preview: '/previews/placeholder.svg',
-    updatedAt: '2019-11-02',
-    stats: { format: 'GeoTIFF', crs: 'EPSG:4326', resolution: '30 m (demo)' },
-    files: [{ label: 'elevation-srtm-30m-2019.tif (external demo)', url: 'https://example.com/elevation-30m.tif', size: '~3.8 GB (demo)' }],
+    preview: '/previews/dem.png',
+    updatedAt: '2026-05-23',
+    stats: { format: 'GeoTIFF', crs: 'EPSG:4326', resolution: '30 m / 90 m' },
+    files: [
+      {
+        label: 'Senegal Copernicus DEM — 30m GeoTIFF',
+        url: 'https://github.com/vt1hoy/senegal_data/releases/download/data-v2/rasters_COP30.tif',
+        size: 'external',
+      },
+      {
+        label: 'Senegal Copernicus DEM — 90m GeoTIFF',
+        url: 'https://github.com/vt1hoy/senegal_data/releases/download/data-v2/rasters_COP90.tif',
+        size: 'external',
+      },
+    ],
     translations: {
-      en: { title: 'Elevation (SRTM 30 m mosaic)', description: 'Elevation raster mosaic clipped to Senegal.', processing: 'Mosaic + clip, standardized NoData (demo).', source: 'Demo source: replace with your actual source.' },
-      fr: { title: 'Altitude (mosaïque SRTM 30 m)', description: 'Mosaïque raster d’altitude découpée au Sénégal.', processing: 'Mosaïque + découpe, NoData standard (démo).', source: 'Source démo : remplacez par votre source réelle.' },
-      ru: { title: 'Высоты (мозаика SRTM 30 м)', description: 'Растровая мозаика высот, обрезанная по Сенегалу.', processing: 'Мозаика + обрезка, NoData (демо).', source: 'Демо-источник: замените на реальный.' },
+      en: {
+        title: 'Senegal Elevation — Copernicus DEM',
+        description:
+          'Digital elevation model dataset for Senegal, provided as Copernicus DEM GeoTIFF layers at 30 m and 90 m resolution.',
+        processing:
+          'The files are provided as separate GeoTIFF layers for direct download and fast use in QGIS, terrain analysis and GIS workflows.',
+        source: 'Copernicus DEM / OpenTopography.',
+      },
+      fr: {
+        title: 'Élévation du Sénégal — Copernicus DEM',
+        description:
+          'Jeu de données de modèle numérique d’élévation pour le Sénégal, fourni sous forme de couches GeoTIFF Copernicus DEM à 30 m et 90 m de résolution.',
+        processing:
+          'Les fichiers sont fournis sous forme de couches GeoTIFF séparées pour le téléchargement direct et une utilisation rapide dans QGIS, l’analyse du relief et les workflows SIG.',
+        source: 'Copernicus DEM / OpenTopography.',
+      },
+      ru: {
+        title: 'Рельеф Сенегала — Copernicus DEM',
+        description:
+          'Набор цифровой модели высот по Сенегалу, представленный GeoTIFF-слоями Copernicus DEM с разрешением 30 м и 90 м.',
+        processing:
+          'Файлы представлены отдельными GeoTIFF-слоями для прямого скачивания и быстрого использования в QGIS, анализе рельефа и GIS-workflow.',
+        source: 'Copernicus DEM / OpenTopography.',
+      },
+    },
+  },
+  {
+    slug: 'senegal-land-cover-esa-worldcover-2021-10m',
+    category: 'landcover',
+    formatGroup: 'geotiff',
+    preview: '/previews/landcover.png',
+    updatedAt: '2026-05-23',
+    stats: { format: 'GeoTIFF', crs: 'EPSG:4326', resolution: '10 m' },
+    files: [
+      {
+        label: 'Senegal Land Cover — ESA WorldCover 2021 10m GeoTIFF',
+        url: 'https://github.com/vt1hoy/senegal_data/releases/download/data-v3/Senegal_ESA_WorldCover_2021_10m.tif',
+        size: 'external',
+      },
+    ],
+    translations: {
+      en: {
+        title: 'Senegal Land Cover — ESA WorldCover 2021',
+        description:
+          'Land cover classification dataset for Senegal based on ESA WorldCover 2021, provided as a 10 m GeoTIFF layer.',
+        processing:
+          'The file is provided as a single GeoTIFF layer for direct download and fast use in QGIS, land cover analysis, agricultural mapping and GIS workflows.',
+        source: 'ESA WorldCover 2021 v200.',
+      },
+      fr: {
+        title: 'Occupation du sol du Sénégal — ESA WorldCover 2021',
+        description:
+          'Jeu de données de classification de l’occupation du sol pour le Sénégal basé sur ESA WorldCover 2021, fourni sous forme de couche GeoTIFF à 10 m.',
+        processing:
+          'Le fichier est fourni sous forme d’une seule couche GeoTIFF pour le téléchargement direct et une utilisation rapide dans QGIS, l’analyse de l’occupation du sol, la cartographie agricole et les workflows SIG.',
+        source: 'ESA WorldCover 2021 v200.',
+      },
+      ru: {
+        title: 'Покров территории Сенегала — ESA WorldCover 2021',
+        description:
+          'Набор классификации земного покрова Сенегала на основе ESA WorldCover 2021, представленный GeoTIFF-слоем с разрешением 10 м.',
+        processing:
+          'Файл представлен одним GeoTIFF-слоем для прямого скачивания и быстрого использования в QGIS, анализе земного покрова, сельскохозяйственном картографировании и GIS-workflow.',
+        source: 'ESA WorldCover 2021 v200.',
+      },
     },
   },
   {
     slug: 'nightlights-viirs-2022-monthly-mean',
     category: 'other',
     formatGroup: 'geotiff',
-    preview: '/previews/placeholder.svg',
+    preview: '/previews/preview2.png',
     updatedAt: '2022-10-30',
     stats: { format: 'GeoTIFF', crs: 'EPSG:4326', resolution: '500 m (demo)' },
     files: [{ label: 'nightlights-2022-monthly-mean.tif (external demo)', url: 'https://example.com/nightlights-2022.tif', size: '~900 MB (demo)' }],

@@ -267,11 +267,11 @@ img { max-width: 100%; height: auto; }
   inset: 0;
   /* Put your real hero map in /public/previews/... and update the url() below.
      Example: url("/previews/dakar-hero.jpg") */
-  background-image: url("/previews/placeholder.svg");
+  background-image: url("/previews/preview3.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.32;
+  opacity: 0.82;
   filter: blur(0.35px) saturate(0.9);
   transform: scale(1.02);
 }
