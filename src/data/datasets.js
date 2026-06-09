@@ -98,8 +98,8 @@ export const datasets = [
     files: [
       {
         label: 'Senegal Population 2026 — 100m GeoTIFF',
-        url: '/downloads/Senegal_Population_WorldPop_2026_100m.tif',
-        size: '~17 MB',
+        url: 'https://github.com/vt1hoy/senegal_data/releases/download/data-v4/Senegal_Population_WorldPop_2026_100m.tif',
+        size: '~149 MB',
       },
     ],
     translations: {

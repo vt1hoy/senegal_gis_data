@@ -58,3 +58,6 @@ public/downloads/**/*.gpkg
 
 # keep downloads README
 !public/downloads/README.txt
+
+# small datasets hosted with the static site (under GitHub 100 MB limit)
+!public/downloads/Administrative_Boundaries.zip
